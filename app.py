@@ -37,7 +37,7 @@ def login():
   if a and check_password_hash(a.password,request.form.get('password','')):
    session.clear();session['admin']=a.id;session['csrf']=secrets.token_hex(24);return redirect('/')
   return 'Invalid login',401
- return render_template_string('<h1>ALKHULAIFI XTREAM CODES PRO</h1><form method=post><input type=hidden name=csrf value="{{session.csrf}}"><input name=username required><input name=password type=password required><button>Login</button></form>')
+ return render_template_string('''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ALKHULAIFI XTREAM PRO</title><style>*{box-sizing:border-box}body{margin:0;background:#243343;color:#344054;font:15px Arial;display:grid;place-items:center;min-height:100vh;padding:20px}main{background:white;width:min(420px,100%);padding:36px;border-radius:8px;border-top:5px solid #1685bc;box-shadow:0 12px 40px #0003}h1{font-size:24px;color:#243343}label{display:block;margin-top:18px}input,button{width:100%;padding:13px;margin-top:8px;border:1px solid #ccd5df;border-radius:4px;font:inherit}button{background:#1685bc;color:white;border:0;margin-top:24px;cursor:pointer}small{color:#667085}</style><main><small>ADMIN CONTROL PANEL / V2.0</small><h1>ALKHULAIFI XTREAM PRO</h1><form method="post"><input type="hidden" name="csrf" value="{{session.csrf}}"><label>Username<input name="username" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><button>Sign in</button></form></main></html>''')
 @app.get('/health')
 def health(): return {'status':'ok'}
 @app.post('/logout')
